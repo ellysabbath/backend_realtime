@@ -5,7 +5,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # ── Security ──
 SECRET_KEY = 'django-insecure-change-me-in-production'
 DEBUG = True
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost','192.168.0.132',]
 
 # ── Apps ──
 INSTALLED_APPS = [
@@ -91,6 +91,16 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 CORS_ALLOWED_ORIGINS = [
     'http://localhost:3000',
     'http://127.0.0.1:3000',
+    'http://192.168.0.132:3000',
+]
+
+CORS_ALLOW_CREDENTIALS = True
+
+# ── CSRF trusted origins ──
+CSRF_TRUSTED_ORIGINS = [
+    'http://localhost:3000',
+    'http://127.0.0.1:3000',
+    'http://192.168.0.132:3000',
 ]
 
 # ── Firebase ──
@@ -99,16 +109,33 @@ FIREBASE_DATABASE_URL = 'https://data-537e6-default-rtdb.firebaseio.com/'
 
 
 # ============================
-# EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-# EMAIL_HOST = 'smtp.gmail.com'
-# EMAIL_PORT = 587
-# EMAIL_USE_TLS = True
-# EMAIL_HOST_USER = 'qfix910@gmail.com'
-# EMAIL_HOST_PASSWORD = 'sbntxflapmitoakx'
-# DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'qfix910@gmail.com'
+EMAIL_HOST_PASSWORD = 'sbntxflapmitoakx'
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
-# DEFAULT_FROM_EMAIL = 'noreply@omaflowers.com'
+DEFAULT_FROM_EMAIL = 'noreply@omaflowers.com'
 # AT_USERNAME = "qfix"                # your AT production username
 # AT_API_KEY = "atsk_152378670676d07a251df2a73016e1c2a179a77584397dc5af2ff185ea5e250bcb267d17"                 # new key from AT dashboard
 # AT_SENDER_ID = "QuickFix"                         # optional shortcode
 # AT_BASE_URL = "https://api.africastalking.com/version1/messaging"
+AT_USERNAME = "OmaFlowers"
+AT_API_KEY = "atsk_667dea841fe36033e874535ee4b632a40cb09a82736800da92248e70f152c7393ab0b1da"
+AT_SENDER_ID = "OMA Flowers"
+AT_BASE_URL = "https://api.africastalking.com/version1/messaging"
+
+
+
+INTERNAL_IPS = [
+    '127.0.0.1',
+    'localhost',
+    '192.168.0.132',
+]
+
+SECURE_SSL_REDIRECT = False
+SESSION_COOKIE_SECURE = False
+CSRF_COOKIE_SECURE = False
+
